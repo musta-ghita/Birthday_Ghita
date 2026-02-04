@@ -1,0 +1,156 @@
+here<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد سعيد يا غيثة 🎂💗</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffd6e8,#fff0f6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.container{
+  background:#fff;
+  padding:28px 22px;
+  border-radius:22px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.12);
+  text-align:center;
+  width:90%;
+  max-width:400px;
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+  color:#ff5c8a;
+  margin-bottom:15px;
+  font-size:26px;
+}
+
+p{
+  color:#ff7fa3;
+  font-weight:500;
+  font-size:18px;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+button{
+  border:none;
+  padding:12px 20px;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  margin:5px;
+  background:#ff5c8a;
+  color:#fff;
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 4s linear forwards;
+  opacity:.85;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) scale(1)}
+  100%{transform:translateY(-500px) scale(1.6);opacity:0}
+}
+
+.message{
+  display:none;
+  margin-top:20px;
+  font-size:17px;
+  color:#ff5c8a;
+  line-height:1.7;
+  animation:fadeUp .6s ease forwards;
+  white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>عيد ميلاد سعيد يا غيثة! 🎂💗</h1>
+  <p>
+    كل عام وانتِ بألف خير 💖<br>
+    ربنا يخليك لقلبي ديماا 💗<br>
+    يا أحلى قمرة في حياتي 🌸<br>
+    أتمنى لك سنة كلها حب وفرح وسعادة 🎉
+  </p>
+
+  <div>
+    <button id="surprise1">🎁 مفاجأة 1</button>
+    <button id="surprise2">🎁 مفاجأة 2</button>
+    <button id="surprise3">🎁 مفاجأة 3</button>
+  </div>
+
+  <div class="message" id="message1">💖 أحبك غيثة! أتمنى لك يوم مليء بالابتسامات 🌸</div>
+  <div class="message" id="message2">🎉 كل عام وأنتِ شمعة تضيء حياتي 💗</div>
+  <div class="message" id="message3">🌟 ربنا يخليكي لي دائمًا، يا أحلى قمرة 💖</div>
+</div>
+
+<audio id="bdaySong" autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+function hearts(){
+  for(let i=0;i<40;i++){
+    setTimeout(()=>{
+      const h=document.createElement("div");
+      h.className="heart";
+      h.innerHTML="💗";
+      h.style.left=Math.random()*100+"vw";
+      h.style.bottom="-20px";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),4000);
+    },i*120);
+  }
+}
+
+// القلوب عند فتح الصفحة
+hearts();
+
+// أزرار المفاجآت
+document.getElementById("surprise1").addEventListener("click",()=>{
+  document.getElementById("message1").style.display="block";
+  hearts();
+});
+document.getElementById("surprise2").addEventListener("click",()=>{
+  document.getElementById("message2").style.display="block";
+  hearts();
+});
+document.getElementById("surprise3").addEventListener("click",()=>{
+  document.getElementById("message3").style.display="block";
+  hearts();
+});
+</script>
+
+</body>
+</html>
